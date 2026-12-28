@@ -1,6 +1,5 @@
 
-import { initializeApp } from
-  "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
   getAuth,
@@ -11,11 +10,13 @@ import {
   updateProfile,
   setPersistence,
   browserLocalPersistence
-} from
-  "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 
+// ======================================
 // FIREBASE CONFIGURATION
+// ======================================
+
 const firebaseConfig = {
   apiKey: "AIzaSyA_cmPWdFigqCbPvGcnQVmJu-_BJdWiE9I",
   authDomain: "naranjo-d724e.firebaseapp.com",
@@ -27,20 +28,37 @@ const firebaseConfig = {
 };
 
 
+// ======================================
 // INITIALIZE FIREBASE
+// ======================================
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
+
+const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
+  prompt: "select_account"
+});
 
 
-// CHANGE THIS TO YOUR ACTUAL LANDING PAGE URL
-const LANDING_PAGE_URL = "YOUR_NARANJO_LANDING_PAGE_URL";
+// ======================================
+// REDIRECT DESTINATION
+// ======================================
+
+const LANDING_PAGE_URL =
+  "https://sites.google.com/view/rowelynsnaranjo/home";
 
 
-// ELEMENTS
+// ======================================
+// GET HTML ELEMENTS
+// ======================================
+
 const authForm = document.getElementById("authForm");
+
 const nameField = document.getElementById("nameField");
 const nameInput = document.getElementById("name");
+
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 
@@ -52,78 +70,197 @@ const googleBtn = document.getElementById("googleBtn");
 
 const formTitle = document.getElementById("formTitle");
 const formSubtitle = document.getElementById("formSubtitle");
+
 const message = document.getElementById("message");
 
+
+// ======================================
+// APPLICATION STATE
+// ======================================
+
 let isSignup = true;
+let isProcessing = false;
 
 
-// SET PERSISTENCE
-await setPersistence(auth, browserLocalPersistence);
+// ======================================
+// MESSAGE SYSTEM
+// ======================================
 
-
-// MESSAGE DISPLAY
 function showMessage(text, type = "error") {
   message.textContent = text;
   message.className = "message " + type;
 }
 
 
-// REDIRECT AFTER SUCCESS
+// ======================================
+// REDIRECT FUNCTION
+// ======================================
+
 function redirectUser() {
-  window.location.replace(LANDING_PAGE_URL);
+  window.location.assign(LANDING_PAGE_URL);
 }
 
 
-// SWITCH FORM MODE
+// ======================================
+// BUTTON LOADING STATE
+// ======================================
+
+function setLoading(loading, text = "") {
+
+  isProcessing = loading;
+
+  submitBtn.disabled = loading;
+  googleBtn.disabled = loading;
+
+  submitBtn.textContent = loading
+    ? text
+    : isSignup
+      ? "CREATE ACCOUNT →"
+      : "LOGIN →";
+}
+
+
+// ======================================
+// SWITCH SIGNUP / LOGIN
+// ======================================
+
 function setMode(signup) {
+
+  if (isProcessing) return;
+
   isSignup = signup;
 
   signupTab.classList.toggle("active", signup);
   loginTab.classList.toggle("active", !signup);
 
-  nameField.style.display = signup ? "block" : "none";
+  nameField.hidden = !signup;
   nameInput.required = signup;
 
-  formTitle.textContent = signup ? "Create Account" : "Welcome Back";
+  formTitle.textContent = signup
+    ? "Create Account"
+    : "Welcome Back";
 
   formSubtitle.textContent = signup
     ? "Begin your signature story with us."
     : "Sign in to continue your NARANJO experience.";
 
-  submitBtn.textContent = signup
-    ? "CREATE ACCOUNT →"
-    : "LOGIN →";
-
   passwordInput.autocomplete = signup
     ? "new-password"
     : "current-password";
+
+  submitBtn.textContent = signup
+    ? "CREATE ACCOUNT →"
+    : "LOGIN →";
 
   showMessage("");
 }
 
 
-signupTab.addEventListener("click", () => setMode(true));
-loginTab.addEventListener("click", () => setMode(false));
+// ======================================
+// TAB EVENTS
+// ======================================
+
+signupTab.addEventListener("click", () => {
+  setMode(true);
+});
+
+loginTab.addEventListener("click", () => {
+  setMode(false);
+});
 
 
-// EMAIL SIGN UP / LOGIN
+// ======================================
+// FIREBASE ERROR HANDLING
+// ======================================
+
+function handleAuthError(error) {
+
+  console.error("Firebase authentication error:", error);
+
+  const errors = {
+
+    "auth/email-already-in-use":
+      "Email already registered. Please log in.",
+
+    "auth/invalid-email":
+      "Please enter a valid email address.",
+
+    "auth/weak-password":
+      "Password must contain at least 6 characters.",
+
+    "auth/user-not-found":
+      "No account found. Please sign up first.",
+
+    "auth/wrong-password":
+      "Incorrect email or password.",
+
+    "auth/invalid-credential":
+      "Incorrect email or password.",
+
+    "auth/too-many-requests":
+      "Too many attempts. Please try again later.",
+
+    "auth/network-request-failed":
+      "Connection problem. Check your internet.",
+
+    "auth/operation-not-allowed":
+      "This sign-in method is not enabled in Firebase.",
+
+    "auth/popup-closed-by-user":
+      "Google sign-in was cancelled.",
+
+    "auth/popup-blocked":
+      "Google popup blocked. Allow popups and try again.",
+
+    "auth/unauthorized-domain":
+      "This domain is not authorized in Firebase.",
+
+    "auth/account-exists-with-different-credential":
+      "This email uses another sign-in method.",
+
+    "auth/user-disabled":
+      "This account has been disabled."
+
+  };
+
+  showMessage(
+    errors[error.code] ||
+    "Authentication failed. Please try again."
+  );
+}
+
+
+// ======================================
+// EMAIL SIGNUP / LOGIN
+// ======================================
+
 authForm.addEventListener("submit", async (event) => {
+
   event.preventDefault();
+
+  if (isProcessing) return;
 
   const email = emailInput.value.trim();
   const password = passwordInput.value;
   const name = nameInput.value.trim();
+
+  if (!email || !password) {
+    showMessage("Please complete all required fields.");
+    return;
+  }
 
   if (isSignup && !name) {
     showMessage("Please enter your full name.");
     return;
   }
 
-  submitBtn.disabled = true;
-  submitBtn.textContent = "PLEASE WAIT...";
-  showMessage("Connecting securely...", "success");
+  setLoading(true, "PLEASE WAIT...");
+
+  showMessage("Authenticating securely...", "success");
 
   try {
+
+    await setPersistence(auth, browserLocalPersistence);
 
     if (isSignup) {
 
@@ -147,79 +284,75 @@ authForm.addEventListener("submit", async (event) => {
 
     }
 
-    showMessage("Authentication successful. Redirecting...", "success");
+    showMessage(
+      "Welcome to NARANJO! Redirecting...",
+      "success"
+    );
 
-    setTimeout(redirectUser, 800);
+    setTimeout(redirectUser, 1000);
 
   } catch (error) {
 
-    console.error("Authentication error:", error);
+    handleAuthError(error);
 
-    const errors = {
-      "auth/email-already-in-use": "This email is already registered. Please log in.",
-      "auth/invalid-email": "Please enter a valid email address.",
-      "auth/weak-password": "Your password must contain at least 6 characters.",
-      "auth/user-not-found": "No account found with this email.",
-      "auth/wrong-password": "Incorrect email or password.",
-      "auth/invalid-credential": "Incorrect email or password.",
-      "auth/too-many-requests": "Too many attempts. Please try again later.",
-      "auth/network-request-failed": "Network error. Check your internet connection.",
-      "auth/operation-not-allowed": "This sign-in method is not enabled in Firebase."
-    };
-
-    showMessage(
-      errors[error.code] || "Something went wrong. Please try again."
-    );
-
-  } finally {
-
-    submitBtn.disabled = false;
-
-    submitBtn.textContent = isSignup
-      ? "CREATE ACCOUNT →"
-      : "LOGIN →";
+    setLoading(false);
 
   }
+
 });
 
 
+// ======================================
 // GOOGLE SIGN IN
+// ======================================
+
 googleBtn.addEventListener("click", async () => {
 
-  googleBtn.disabled = true;
-  showMessage("Connecting to Google...", "success");
+  if (isProcessing) return;
+
+  setLoading(true, "CONNECTING TO GOOGLE...");
+
+  showMessage(
+    "Please wait while Google verifies your account...",
+    "success"
+  );
 
   try {
 
-    const result = await signInWithPopup(auth, provider);
+    await setPersistence(auth, browserLocalPersistence);
 
-    console.log("Google authentication successful:", result.user);
+    const result = await signInWithPopup(
+      auth,
+      googleProvider
+    );
 
-    showMessage("Google sign-in successful. Redirecting...", "success");
+    console.log(
+      "Google sign-in successful:",
+      result.user.email
+    );
 
-    setTimeout(redirectUser, 800);
+    showMessage(
+      "Google authentication successful! Redirecting...",
+      "success"
+    );
+
+    setTimeout(redirectUser, 1000);
 
   } catch (error) {
 
-    console.error("Google sign-in error:", error);
+    handleAuthError(error);
 
-    const errors = {
-      "auth/popup-closed-by-user": "Google sign-in was cancelled.",
-      "auth/popup-blocked": "Your browser blocked the Google popup. Allow popups and try again.",
-      "auth/unauthorized-domain": "This website domain is not authorized in Firebase.",
-      "auth/operation-not-allowed": "Enable Google sign-in in Firebase Authentication.",
-      "auth/network-request-failed": "Network error. Please check your connection.",
-      "auth/account-exists-with-different-credential": "This email is registered using another sign-in method."
-    };
-
-    showMessage(
-      errors[error.code] || "Google sign-in failed. Please try again."
-    );
-
-  } finally {
-
-    googleBtn.disabled = false;
+    setLoading(false);
 
   }
 
 });
+
+
+// ======================================
+// INITIALIZE PAGE
+// ======================================
+
+setMode(true);
+
+console.log("NARANJO Authentication Initialized.");

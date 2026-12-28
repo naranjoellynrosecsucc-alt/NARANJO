@@ -13,9 +13,9 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 
-// ======================================
-// FIREBASE CONFIGURATION
-// ======================================
+// ==========================================
+// 1. FIREBASE CONFIGURATION
+// ==========================================
 
 const firebaseConfig = {
   apiKey: "AIzaSyA_cmPWdFigqCbPvGcnQVmJu-_BJdWiE9I",
@@ -28,31 +28,35 @@ const firebaseConfig = {
 };
 
 
-// ======================================
-// INITIALIZE FIREBASE
-// ======================================
+// ==========================================
+// 2. INITIALIZE FIREBASE
+// ==========================================
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const googleProvider = new GoogleAuthProvider();
+const provider = new GoogleAuthProvider();
 
-googleProvider.setCustomParameters({
+provider.setCustomParameters({
   prompt: "select_account"
 });
 
 
-// ======================================
-// REDIRECT DESTINATION
-// ======================================
+// ==========================================
+// 3. LANDING PAGE REDIRECT
+// ==========================================
 
 const LANDING_PAGE_URL =
   "https://sites.google.com/view/rowelynsnaranjo/home";
 
+function redirectUser() {
+  window.location.replace(LANDING_PAGE_URL);
+}
 
-// ======================================
-// GET HTML ELEMENTS
-// ======================================
+
+// ==========================================
+// 4. HTML ELEMENTS
+// ==========================================
 
 const authForm = document.getElementById("authForm");
 
@@ -74,38 +78,33 @@ const formSubtitle = document.getElementById("formSubtitle");
 const message = document.getElementById("message");
 
 
-// ======================================
-// APPLICATION STATE
-// ======================================
+// ==========================================
+// 5. APPLICATION STATE
+// ==========================================
 
 let isSignup = true;
 let isProcessing = false;
 
 
-// ======================================
-// MESSAGE SYSTEM
-// ======================================
+// ==========================================
+// 6. MESSAGE DISPLAY
+// ==========================================
 
 function showMessage(text, type = "error") {
+
+  if (!message) return;
+
   message.textContent = text;
   message.className = "message " + type;
+
 }
 
 
-// ======================================
-// REDIRECT FUNCTION
-// ======================================
+// ==========================================
+// 7. LOADING STATE
+// ==========================================
 
-function redirectUser() {
-  window.location.assign(LANDING_PAGE_URL);
-}
-
-
-// ======================================
-// BUTTON LOADING STATE
-// ======================================
-
-function setLoading(loading, text = "") {
+function setLoading(loading) {
 
   isProcessing = loading;
 
@@ -113,16 +112,17 @@ function setLoading(loading, text = "") {
   googleBtn.disabled = loading;
 
   submitBtn.textContent = loading
-    ? text
+    ? "PLEASE WAIT..."
     : isSignup
       ? "CREATE ACCOUNT →"
       : "LOGIN →";
+
 }
 
 
-// ======================================
-// SWITCH SIGNUP / LOGIN
-// ======================================
+// ==========================================
+// 8. SWITCH SIGNUP / LOGIN MODE
+// ==========================================
 
 function setMode(signup) {
 
@@ -153,12 +153,13 @@ function setMode(signup) {
     : "LOGIN →";
 
   showMessage("");
+
 }
 
 
-// ======================================
-// TAB EVENTS
-// ======================================
+// ==========================================
+// 9. TAB EVENT LISTENERS
+// ==========================================
 
 signupTab.addEventListener("click", () => {
   setMode(true);
@@ -169,18 +170,18 @@ loginTab.addEventListener("click", () => {
 });
 
 
-// ======================================
-// FIREBASE ERROR HANDLING
-// ======================================
+// ==========================================
+// 10. FIREBASE ERROR HANDLING
+// ==========================================
 
 function handleAuthError(error) {
 
-  console.error("Firebase authentication error:", error);
+  console.error("Firebase Error:", error);
 
   const errors = {
 
     "auth/email-already-in-use":
-      "Email already registered. Please log in.",
+      "This email is already registered. Please log in.",
 
     "auth/invalid-email":
       "Please enter a valid email address.",
@@ -201,22 +202,22 @@ function handleAuthError(error) {
       "Too many attempts. Please try again later.",
 
     "auth/network-request-failed":
-      "Connection problem. Check your internet.",
+      "Network error. Check your internet connection.",
 
     "auth/operation-not-allowed":
-      "This sign-in method is not enabled in Firebase.",
+      "This authentication method is not enabled in Firebase.",
 
     "auth/popup-closed-by-user":
       "Google sign-in was cancelled.",
 
     "auth/popup-blocked":
-      "Google popup blocked. Allow popups and try again.",
+      "Your browser blocked the Google popup.",
 
     "auth/unauthorized-domain":
-      "This domain is not authorized in Firebase.",
+      "Your website domain is not authorized in Firebase.",
 
     "auth/account-exists-with-different-credential":
-      "This email uses another sign-in method.",
+      "This email is registered using another sign-in method.",
 
     "auth/user-disabled":
       "This account has been disabled."
@@ -225,14 +226,15 @@ function handleAuthError(error) {
 
   showMessage(
     errors[error.code] ||
-    "Authentication failed. Please try again."
+    "Something went wrong. Please try again."
   );
+
 }
 
 
-// ======================================
-// EMAIL SIGNUP / LOGIN
-// ======================================
+// ==========================================
+// 11. EMAIL SIGN UP / LOGIN
+// ==========================================
 
 authForm.addEventListener("submit", async (event) => {
 
@@ -244,6 +246,8 @@ authForm.addEventListener("submit", async (event) => {
   const password = passwordInput.value;
   const name = nameInput.value.trim();
 
+  // VALIDATION
+
   if (!email || !password) {
     showMessage("Please complete all required fields.");
     return;
@@ -254,15 +258,27 @@ authForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  setLoading(true, "PLEASE WAIT...");
+  if (isSignup && password.length < 6) {
+    showMessage("Password must contain at least 6 characters.");
+    return;
+  }
+
+  setLoading(true);
 
   showMessage("Authenticating securely...", "success");
 
   try {
 
-    await setPersistence(auth, browserLocalPersistence);
+    // LOCAL PERSISTENCE
+
+    await setPersistence(
+      auth,
+      browserLocalPersistence
+    );
 
     if (isSignup) {
+
+      // CREATE ACCOUNT
 
       const result = await createUserWithEmailAndPassword(
         auth,
@@ -270,26 +286,38 @@ authForm.addEventListener("submit", async (event) => {
         password
       );
 
+      // SAVE USER DISPLAY NAME
+
       await updateProfile(result.user, {
         displayName: name
       });
 
+      console.log("Account created:", result.user.email);
+
     } else {
 
-      await signInWithEmailAndPassword(
+      // LOGIN
+
+      const result = await signInWithEmailAndPassword(
         auth,
         email,
         password
       );
 
+      console.log("User logged in:", result.user.email);
+
     }
+
+    // SUCCESSFUL AUTHENTICATION
 
     showMessage(
       "Welcome to NARANJO! Redirecting...",
       "success"
     );
 
-    setTimeout(redirectUser, 1000);
+    // REDIRECT TO GOOGLE SITES
+
+    redirectUser();
 
   } catch (error) {
 
@@ -302,41 +330,48 @@ authForm.addEventListener("submit", async (event) => {
 });
 
 
-// ======================================
-// GOOGLE SIGN IN
-// ======================================
+// ==========================================
+// 12. GOOGLE SIGN IN
+// ==========================================
 
 googleBtn.addEventListener("click", async () => {
 
   if (isProcessing) return;
 
-  setLoading(true, "CONNECTING TO GOOGLE...");
+  setLoading(true);
 
   showMessage(
-    "Please wait while Google verifies your account...",
+    "Connecting to Google...",
     "success"
   );
 
   try {
 
-    await setPersistence(auth, browserLocalPersistence);
+    await setPersistence(
+      auth,
+      browserLocalPersistence
+    );
+
+    // GOOGLE AUTHENTICATION
 
     const result = await signInWithPopup(
       auth,
-      googleProvider
+      provider
     );
 
     console.log(
-      "Google sign-in successful:",
+      "Google authentication successful:",
       result.user.email
     );
 
     showMessage(
-      "Google authentication successful! Redirecting...",
+      "Google Sign-In successful! Redirecting...",
       "success"
     );
 
-    setTimeout(redirectUser, 1000);
+    // REDIRECT AFTER SUCCESS
+
+    redirectUser();
 
   } catch (error) {
 
@@ -349,10 +384,37 @@ googleBtn.addEventListener("click", async () => {
 });
 
 
-// ======================================
-// INITIALIZE PAGE
-// ======================================
+// ==========================================
+// 13. INITIALIZE APPLICATION
+// ==========================================
 
-setMode(true);
+async function initializeAuthPage() {
 
-console.log("NARANJO Authentication Initialized.");
+  try {
+
+    await setPersistence(
+      auth,
+      browserLocalPersistence
+    );
+
+    setMode(true);
+
+    console.log("NARANJO Authentication Ready.");
+
+  } catch (error) {
+
+    console.error("Firebase initialization error:", error);
+
+    showMessage(
+      "Unable to initialize authentication. Please refresh."
+    );
+
+    submitBtn.disabled = true;
+    googleBtn.disabled = true;
+
+  }
+
+}
+
+initializeAuthPage();
+

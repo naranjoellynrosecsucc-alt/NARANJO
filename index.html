@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#21170f">
 
-<title>NARANJO — The Art of Being</title>
+<title>NARANJO | Maison de Parfum</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,13 +23,7 @@
   --line:#dfd2c1;
 }
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html{scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
   min-height:100vh;
@@ -45,7 +39,110 @@ body{
 
 button,input{font:inherit}
 
-/* BACKGROUND */
+/* =================================
+   INTRO SCREEN
+================================= */
+
+.intro-screen{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#21170f;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  transition:opacity 1.2s ease,visibility 1.2s ease;
+}
+
+.intro-screen.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.intro-ring{
+  position:absolute;
+  width:380px;
+  height:380px;
+  border:1px solid #b18a5c35;
+  border-radius:50%;
+  animation:ringReveal 2s ease both;
+}
+
+.intro-ring:before{
+  content:"";
+  position:absolute;
+  inset:18px;
+  border:1px solid #b18a5c30;
+  border-radius:50%;
+}
+
+.intro-ring:after{
+  content:"";
+  position:absolute;
+  inset:55px;
+  border:1px solid #b18a5c25;
+  border-radius:50%;
+}
+
+.intro-content{
+  position:relative;
+  z-index:2;
+  animation:introAppear 1.5s ease both;
+}
+
+.intro-line{
+  width:0;
+  height:1px;
+  background:var(--gold);
+  margin:0 auto 30px;
+  animation:lineExpand 1.4s .5s forwards;
+}
+
+.intro-logo{
+  font:clamp(48px,9vw,100px) 'Playfair Display',serif;
+  color:var(--cream);
+  letter-spacing:12px;
+}
+
+.intro-logo span{color:#c59b68}
+
+.intro-subtitle{
+  font-size:9px;
+  letter-spacing:6px;
+  color:#c6a77f;
+  margin-top:20px;
+  opacity:0;
+  animation:fadeUp 1s 1.1s forwards;
+}
+
+.intro-bottom{
+  position:absolute;
+  bottom:45px;
+  left:0;
+  right:0;
+  color:#b18a5c;
+  font-size:8px;
+  letter-spacing:5px;
+  opacity:0;
+  animation:fadeUp 1s 1.5s forwards;
+}
+
+.intro-indicator{
+  position:absolute;
+  bottom:85px;
+  width:35px;
+  height:1px;
+  background:#b18a5c;
+  animation:indicator 1.5s infinite;
+}
+
+/* =================================
+   BACKGROUND
+================================= */
+
 .background{
   position:fixed;
   inset:0;
@@ -87,7 +184,10 @@ button,input{font:inherit}
   animation:orbMove 9s ease-in-out infinite alternate;
 }
 
-/* MAIN */
+/* =================================
+   MAIN PAGE
+================================= */
+
 .wrapper{
   width:100%;
   max-width:1150px;
@@ -98,10 +198,18 @@ button,input{font:inherit}
   z-index:2;
   background:var(--paper);
   box-shadow:0 35px 100px #00000055;
-  animation:pageEnter 1s ease both;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 1s ease,transform 1s ease;
 }
 
-/* LEFT SIDE */
+.wrapper.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* LEFT PANEL */
+
 .showcase{
   position:relative;
   overflow:hidden;
@@ -116,28 +224,21 @@ button,input{font:inherit}
   justify-content:space-between;
 }
 
-.showcase:before{
+.showcase:before,.showcase:after{
   content:"";
   position:absolute;
-  width:480px;
-  height:480px;
   border:1px solid #ffffff35;
   border-radius:50%;
+  width:480px;
+  height:480px;
   top:50%;
   left:50%;
   transform:translate(-50%,-50%);
 }
 
 .showcase:after{
-  content:"";
-  position:absolute;
   width:410px;
   height:410px;
-  border:1px solid #ffffff25;
-  border-radius:50%;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
 }
 
 .brand{
@@ -165,7 +266,6 @@ button,input{font:inherit}
   padding:35px 0;
 }
 
-/* DECORATIVE PERFUME BOTTLE */
 .perfume{
   width:155px;
   height:220px;
@@ -176,9 +276,7 @@ button,input{font:inherit}
   background:
     linear-gradient(90deg,#ffffff45,#ffffff10 25%,#49301e66 75%,#ffffff35),
     linear-gradient(135deg,#d6ad79,#8d5734);
-  box-shadow:
-    20px 30px 50px #120a0860,
-    inset 7px 0 15px #ffffff55;
+  box-shadow:20px 30px 50px #120a0860,inset 7px 0 15px #ffffff55;
   animation:bottleFloat 5s ease-in-out infinite;
 }
 
@@ -225,12 +323,9 @@ button,input{font:inherit}
 
 .showcase h1{
   font:clamp(40px,5vw,68px)/1.08 'Playfair Display',serif;
-  letter-spacing:-1.5px;
 }
 
-.showcase h1 em{
-  color:#d9b88d;
-}
+.showcase h1 em{color:#d9b88d}
 
 .showcase-description{
   max-width:350px;
@@ -256,18 +351,16 @@ button,input{font:inherit}
   color:#e1c7a4;
 }
 
-/* RIGHT SIDE */
+/* RIGHT PANEL */
+
 .account{
   padding:55px 65px;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  position:relative;
 }
 
-.account-top{
-  margin-bottom:30px;
-}
+.account-top{margin-bottom:30px}
 
 .account-top .eyebrow{
   color:var(--gold);
@@ -288,6 +381,7 @@ button,input{font:inherit}
 }
 
 /* TABS */
+
 .tabs{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -314,9 +408,8 @@ button,input{font:inherit}
 }
 
 /* FORM */
-.field{
-  margin-bottom:17px;
-}
+
+.field{margin-bottom:17px}
 
 .field label{
   display:block;
@@ -327,9 +420,7 @@ button,input{font:inherit}
   text-transform:uppercase;
 }
 
-.input-wrap{
-  position:relative;
-}
+.input-wrap{position:relative}
 
 .field input{
   width:100%;
@@ -342,9 +433,7 @@ button,input{font:inherit}
   transition:.3s;
 }
 
-.field input::placeholder{
-  color:#b3a89c;
-}
+.field input::placeholder{color:#b3a89c}
 
 .field input:focus{
   border-color:var(--gold);
@@ -364,7 +453,6 @@ button,input{font:inherit}
   letter-spacing:1px;
 }
 
-/* FORGOT PASSWORD */
 .form-options{
   display:flex;
   justify-content:flex-end;
@@ -380,7 +468,8 @@ button,input{font:inherit}
   background:none;
 }
 
-/* PRIMARY BUTTON */
+/* BUTTONS */
+
 .submit{
   width:100%;
   padding:17px;
@@ -397,7 +486,6 @@ button,input{font:inherit}
   background:var(--gold);
   border-color:var(--gold);
   transform:translateY(-2px);
-  box-shadow:0 10px 20px #49342720;
 }
 
 .submit:disabled,.google:disabled{
@@ -405,7 +493,6 @@ button,input{font:inherit}
   cursor:wait;
 }
 
-/* DIVIDER */
 .divider{
   display:flex;
   align-items:center;
@@ -423,7 +510,6 @@ button,input{font:inherit}
   background:var(--line);
 }
 
-/* GOOGLE */
 .google{
   width:100%;
   display:flex;
@@ -444,12 +530,8 @@ button,input{font:inherit}
   border-color:var(--gold);
 }
 
-.google img{
-  width:17px;
-  height:17px;
-}
+.google img{width:17px;height:17px}
 
-/* MESSAGE */
 .message{
   min-height:20px;
   margin-top:14px;
@@ -461,7 +543,6 @@ button,input{font:inherit}
 .message.error{color:#b33e32}
 .message.success{color:#39764c}
 
-/* BOTTOM */
 .terms{
   margin-top:24px;
   text-align:center;
@@ -478,18 +559,34 @@ button,input{font:inherit}
   font-size:9px;
   letter-spacing:2px;
   text-decoration:none;
-  transition:.3s;
 }
 
-.back:hover{
-  color:var(--brown);
-  letter-spacing:3px;
-}
+.back:hover{color:var(--brown)}
 
 /* ANIMATIONS */
-@keyframes pageEnter{
+
+@keyframes introAppear{
   from{opacity:0;transform:translateY(25px)}
   to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes lineExpand{
+  to{width:110px}
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes ringReveal{
+  from{opacity:0;transform:scale(.75)}
+  to{opacity:1;transform:scale(1)}
+}
+
+@keyframes indicator{
+  0%,100%{transform:scaleX(.4);opacity:.4}
+  50%{transform:scaleX(1);opacity:1}
 }
 
 @keyframes bottleFloat{
@@ -502,27 +599,21 @@ button,input{font:inherit}
   to{transform:translate(-50px,50px)}
 }
 
-/* MOBILE */
+/* RESPONSIVE */
+
 @media(max-width:850px){
   body{padding:20px}
   .wrapper{grid-template-columns:1fr}
   .showcase{min-height:420px;padding:30px}
   .showcase-center{padding:30px 0}
   .perfume{
-    width:110px;
-    height:155px;
-    margin-bottom:30px;
+    width:110px;height:155px;margin-bottom:30px;
   }
   .perfume:before{
-    width:42px;
-    height:28px;
-    top:-28px;
-    left:33px;
+    width:42px;height:28px;top:-28px;left:33px;
   }
   .perfume:after{
-    top:62px;
-    font-size:11px;
-    padding:12px 0;
+    top:62px;font-size:11px;padding:12px 0;
   }
   .perfume-label{top:105px;font-size:6px}
   .showcase h1{font-size:45px}
@@ -536,6 +627,7 @@ button,input{font:inherit}
   .showcase-bottom{display:none}
   .account{padding:40px 25px}
   .account-top h2{font-size:36px}
+  .intro-ring{width:280px;height:280px}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -549,13 +641,48 @@ button,input{font:inherit}
 
 <body>
 
+<!-- =================================
+     NARANJO INTRO
+================================= -->
+
+<div class="intro-screen" id="introScreen">
+
+  <div class="intro-ring"></div>
+
+  <div class="intro-content">
+
+    <div class="intro-line"></div>
+
+    <div class="intro-logo">
+      NARANJO<span>.</span>
+    </div>
+
+    <div class="intro-subtitle">
+      MAISON DE PARFUM
+    </div>
+
+  </div>
+
+  <div class="intro-indicator"></div>
+
+  <div class="intro-bottom">
+    THE ART OF BEING · EST. 2026
+  </div>
+
+</div>
+
+<!-- BACKGROUND -->
+
 <div class="background">
   <div class="orb"></div>
 </div>
 
-<main class="wrapper">
+<!-- MAIN PAGE -->
 
-  <!-- LEFT EDITORIAL PANEL -->
+<main class="wrapper" id="mainPage">
+
+  <!-- LEFT PANEL -->
+
   <section class="showcase">
 
     <div>
@@ -591,6 +718,7 @@ button,input{font:inherit}
   </section>
 
   <!-- ACCOUNT PANEL -->
+
   <section class="account">
 
     <div class="account-top">
@@ -601,7 +729,6 @@ button,input{font:inherit}
       </p>
     </div>
 
-    <!-- SIGNUP / LOGIN TABS -->
     <div class="tabs">
 
       <button class="tab active" id="signupTab" type="button">
@@ -614,7 +741,6 @@ button,input{font:inherit}
 
     </div>
 
-    <!-- AUTH FORM -->
     <form id="authForm">
 
       <div class="field" id="nameField">
@@ -653,6 +779,7 @@ button,input{font:inherit}
             autocomplete="new-password"
             required
           >
+
           <button type="button" class="password-toggle" id="togglePassword">
             SHOW
           </button>
@@ -696,8 +823,9 @@ button,input{font:inherit}
 
 </main>
 
+<!-- PASSWORD VISIBILITY -->
+
 <script>
-/* PASSWORD VISIBILITY */
 const togglePassword = document.getElementById("togglePassword");
 const passwordInput = document.getElementById("password");
 
@@ -709,7 +837,29 @@ togglePassword.addEventListener("click", () => {
 });
 </script>
 
+<!-- FIREBASE AUTHENTICATION -->
+
 <script type="module" src="./script.js"></script>
+
+<!-- INTRO ANIMATION -->
+
+<script>
+window.addEventListener("load", () => {
+
+  const intro = document.getElementById("introScreen");
+  const main = document.getElementById("mainPage");
+
+  // Show the intro for approximately 3.5 seconds.
+  setTimeout(() => {
+
+    intro.classList.add("hide");
+
+    main.classList.add("show");
+
+  }, 3500);
+
+});
+</script>
 
 </body>
 </html>

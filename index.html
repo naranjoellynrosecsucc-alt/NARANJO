@@ -4,233 +4,426 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#e9dfd0">
+<meta name="theme-color" content="#21170f">
 
-<title>NARANJO | Create Your Account</title>
+<title>NARANJO — The Art of Being</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
 :root{
-  --cream:#e9dfd0;
-  --paper:#f8f3eb;
-  --brown:#493427;
-  --gold:#a77c4d;
-  --muted:#81776d;
+  --cream:#eee5d8;
+  --paper:#faf7f1;
+  --brown:#38271c;
+  --dark:#20150f;
+  --gold:#b18a5c;
+  --muted:#918477;
+  --line:#dfd2c1;
 }
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
 
 body{
   min-height:100vh;
+  background:var(--dark);
   font-family:'DM Sans',sans-serif;
-  background:var(--cream);
   color:var(--brown);
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:25px;
+  padding:35px;
+  overflow-x:hidden;
 }
 
-.page{
-  width:100%;
-  max-width:1050px;
-  min-height:650px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  background:var(--paper);
-  box-shadow:0 25px 70px #49342720;
+button,input{font:inherit}
+
+/* BACKGROUND */
+.background{
+  position:fixed;
+  inset:0;
   overflow:hidden;
-  animation:appear .9s ease;
-}
-
-/* LEFT PANEL */
-.visual{
-  background:linear-gradient(145deg,#493427,#24170f);
-  color:white;
-  padding:65px 50px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  position:relative;
-  overflow:hidden;
-}
-
-.visual:before,.visual:after{
-  content:"";
-  position:absolute;
-  border:1px solid #c4a06e44;
-  border-radius:50%;
-  width:400px;
-  height:400px;
   pointer-events:none;
 }
 
-.visual:before{top:-180px;right:-150px}
-.visual:after{bottom:-230px;left:-170px;width:480px;height:480px}
+.background:before{
+  content:"";
+  position:absolute;
+  width:700px;
+  height:700px;
+  border:1px solid #b18a5c20;
+  border-radius:50%;
+  left:-350px;
+  top:-350px;
+}
+
+.background:after{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  border:1px solid #b18a5c20;
+  border-radius:50%;
+  right:-300px;
+  bottom:-300px;
+}
+
+.orb{
+  position:absolute;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  background:#b18a5c0c;
+  filter:blur(80px);
+  right:10%;
+  top:10%;
+  animation:orbMove 9s ease-in-out infinite alternate;
+}
+
+/* MAIN */
+.wrapper{
+  width:100%;
+  max-width:1150px;
+  min-height:690px;
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  position:relative;
+  z-index:2;
+  background:var(--paper);
+  box-shadow:0 35px 100px #00000055;
+  animation:pageEnter 1s ease both;
+}
+
+/* LEFT SIDE */
+.showcase{
+  position:relative;
+  overflow:hidden;
+  min-height:690px;
+  background:
+    linear-gradient(180deg,#21170f20,#21170fbd),
+    radial-gradient(ellipse at 50% 40%,#b68c5e,#735038 55%,#25170f);
+  color:white;
+  padding:45px 50px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.showcase:before{
+  content:"";
+  position:absolute;
+  width:480px;
+  height:480px;
+  border:1px solid #ffffff35;
+  border-radius:50%;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+.showcase:after{
+  content:"";
+  position:absolute;
+  width:410px;
+  height:410px;
+  border:1px solid #ffffff25;
+  border-radius:50%;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
 
 .brand{
-  font:32px 'Playfair Display',serif;
-  letter-spacing:7px;
+  font:31px 'Playfair Display',serif;
+  letter-spacing:8px;
+  color:white;
+  text-decoration:none;
   position:relative;
-  z-index:1;
+  z-index:5;
 }
 
-.brand span{color:#c49a68}
+.brand span{color:#d4b184}
 
-.visual-content{
-  position:relative;
-  z-index:1;
-  margin:50px 0;
-}
-
-.visual-content small{
-  color:#d0ad82;
+.brand-sub{
+  font-size:8px;
   letter-spacing:4px;
-  font-size:10px;
+  color:#e1c7a4;
+  margin-top:8px;
 }
 
-.visual-content h1{
-  font:clamp(42px,5vw,68px)/1.1 'Playfair Display',serif;
-  margin:22px 0;
+.showcase-center{
+  position:relative;
+  z-index:3;
+  text-align:center;
+  padding:35px 0;
 }
 
-.visual-content h1 em{color:#c9a477}
+/* DECORATIVE PERFUME BOTTLE */
+.perfume{
+  width:155px;
+  height:220px;
+  margin:0 auto 42px;
+  position:relative;
+  border:1px solid #ffffffa6;
+  border-radius:22px 22px 30px 30px;
+  background:
+    linear-gradient(90deg,#ffffff45,#ffffff10 25%,#49301e66 75%,#ffffff35),
+    linear-gradient(135deg,#d6ad79,#8d5734);
+  box-shadow:
+    20px 30px 50px #120a0860,
+    inset 7px 0 15px #ffffff55;
+  animation:bottleFloat 5s ease-in-out infinite;
+}
 
-.visual-content p{
-  max-width:340px;
-  color:#d7c9ba;
-  font-size:13px;
+.perfume:before{
+  content:"";
+  position:absolute;
+  width:55px;
+  height:38px;
+  background:linear-gradient(90deg,#4a3020,#c7a171,#4a3020);
+  top:-38px;
+  left:49px;
+  border-radius:5px 5px 0 0;
+}
+
+.perfume:after{
+  content:"NARANJO";
+  position:absolute;
+  top:88px;
+  left:0;
+  right:0;
+  padding:16px 0;
+  font:15px 'Playfair Display',serif;
+  letter-spacing:3px;
+  color:#fff6e9;
+  border-top:1px solid #ffffff65;
+  border-bottom:1px solid #ffffff65;
+}
+
+.perfume-label{
+  position:absolute;
+  top:144px;
+  width:100%;
+  font-size:7px;
+  letter-spacing:3px;
+  color:#fff4e6;
+}
+
+.showcase-eyebrow{
+  font-size:9px;
+  letter-spacing:5px;
+  color:#e4c49b;
+  margin-bottom:18px;
+}
+
+.showcase h1{
+  font:clamp(40px,5vw,68px)/1.08 'Playfair Display',serif;
+  letter-spacing:-1.5px;
+}
+
+.showcase h1 em{
+  color:#d9b88d;
+}
+
+.showcase-description{
+  max-width:350px;
+  margin:20px auto 0;
+  color:#e5d6c5;
+  font-size:12px;
   line-height:2;
 }
 
-.visual-footer{
-  color:#c4ad96;
-  font-size:9px;
-  letter-spacing:3px;
+.showcase-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid #ffffff35;
+  padding-top:20px;
   position:relative;
-  z-index:1;
+  z-index:3;
 }
 
-/* RIGHT PANEL */
+.showcase-bottom span{
+  font-size:8px;
+  letter-spacing:2px;
+  color:#e1c7a4;
+}
+
+/* RIGHT SIDE */
 .account{
-  padding:65px 55px;
+  padding:55px 65px;
   display:flex;
   flex-direction:column;
   justify-content:center;
+  position:relative;
 }
 
 .account-top{
-  text-align:center;
-  margin-bottom:35px;
+  margin-bottom:30px;
 }
 
 .account-top .eyebrow{
+  color:var(--gold);
   font-size:9px;
   letter-spacing:4px;
-  color:var(--gold);
 }
 
 .account-top h2{
-  font:42px 'Playfair Display',serif;
-  margin:15px 0 10px;
+  font:43px 'Playfair Display',serif;
+  margin:13px 0 9px;
+  color:var(--brown);
 }
 
 .account-top p{
   color:var(--muted);
   font-size:12px;
+  line-height:1.8;
 }
 
+/* TABS */
 .tabs{
-  display:flex;
-  border-bottom:1px solid #d8c9b8;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--line);
   margin-bottom:25px;
 }
 
 .tab{
-  flex:1;
-  padding:14px;
-  border:0;
+  padding:15px 5px;
   background:none;
-  color:var(--muted);
-  cursor:pointer;
-  font:12px 'DM Sans',sans-serif;
-  letter-spacing:1px;
+  border:0;
   border-bottom:2px solid transparent;
+  color:#a89b8d;
+  font-size:10px;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.3s;
 }
 
 .tab.active{
   color:var(--brown);
-  border-color:var(--gold);
+  border-bottom-color:var(--gold);
   font-weight:700;
 }
 
-.field{margin-bottom:17px}
+/* FORM */
+.field{
+  margin-bottom:17px;
+}
 
 .field label{
   display:block;
-  font-size:10px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#6d5d4e;
   margin-bottom:9px;
+  text-transform:uppercase;
+}
+
+.input-wrap{
+  position:relative;
 }
 
 .field input{
   width:100%;
-  padding:15px;
-  border:1px solid #d8c9b8;
+  padding:16px 15px;
   background:#fffdf9;
+  border:1px solid #e2d7c9;
   outline:none;
   color:var(--brown);
-  font:13px 'DM Sans',sans-serif;
+  font-size:12px;
   transition:.3s;
+}
+
+.field input::placeholder{
+  color:#b3a89c;
 }
 
 .field input:focus{
   border-color:var(--gold);
-  box-shadow:0 0 0 3px #a77c4d16;
+  box-shadow:0 0 0 3px #b18a5c12;
 }
 
+.password-toggle{
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  background:none;
+  border:0;
+  color:var(--gold);
+  font-size:10px;
+  cursor:pointer;
+  letter-spacing:1px;
+}
+
+/* FORGOT PASSWORD */
+.form-options{
+  display:flex;
+  justify-content:flex-end;
+  margin:-3px 0 19px;
+}
+
+.forgot{
+  color:var(--gold);
+  font-size:10px;
+  cursor:pointer;
+  text-decoration:none;
+  border:0;
+  background:none;
+}
+
+/* PRIMARY BUTTON */
 .submit{
   width:100%;
-  padding:16px;
-  border:0;
+  padding:17px;
+  border:1px solid var(--brown);
   background:var(--brown);
   color:white;
-  cursor:pointer;
-  font-size:10px;
-  font-weight:600;
+  font-size:9px;
   letter-spacing:3px;
-  transition:.3s;
-  margin-top:5px;
+  cursor:pointer;
+  transition:.4s;
 }
 
 .submit:hover{
   background:var(--gold);
+  border-color:var(--gold);
   transform:translateY(-2px);
+  box-shadow:0 10px 20px #49342720;
 }
 
-.submit:disabled{opacity:.6;cursor:wait}
+.submit:disabled,.google:disabled{
+  opacity:.6;
+  cursor:wait;
+}
 
+/* DIVIDER */
 .divider{
   display:flex;
   align-items:center;
-  gap:15px;
+  gap:14px;
+  color:#a99b8b;
+  font-size:8px;
+  letter-spacing:3px;
   margin:24px 0;
-  color:#a69a8c;
-  font-size:9px;
-  letter-spacing:2px;
 }
 
 .divider:before,.divider:after{
   content:"";
-  height:1px;
-  background:#ded2c4;
   flex:1;
+  height:1px;
+  background:var(--line);
 }
 
+/* GOOGLE */
 .google{
   width:100%;
   display:flex;
@@ -238,152 +431,283 @@ body{
   align-items:center;
   gap:12px;
   padding:15px;
-  border:1px solid #d8c9b8;
-  background:#fffdf9;
+  background:transparent;
+  border:1px solid #d9cbbb;
   color:var(--brown);
+  font-size:11px;
   cursor:pointer;
-  font:12px 'DM Sans',sans-serif;
   transition:.3s;
 }
 
 .google:hover{
-  background:#f0e6d9;
+  background:#eee5d8;
   border-color:var(--gold);
 }
 
-.google img{width:18px;height:18px}
+.google img{
+  width:17px;
+  height:17px;
+}
 
+/* MESSAGE */
 .message{
   min-height:20px;
+  margin-top:14px;
+  font-size:10px;
   text-align:center;
-  margin-top:15px;
-  font-size:11px;
   line-height:1.6;
 }
 
-.message.error{color:#b43b32}
+.message.error{color:#b33e32}
 .message.success{color:#39764c}
 
+/* BOTTOM */
 .terms{
+  margin-top:24px;
   text-align:center;
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.8;
-  margin-top:25px;
+  color:#a3978a;
+  font-size:9px;
+  line-height:1.9;
 }
 
 .back{
   display:block;
+  margin-top:23px;
   text-align:center;
   color:var(--gold);
-  font-size:10px;
+  font-size:9px;
   letter-spacing:2px;
-  margin-top:20px;
+  text-decoration:none;
+  transition:.3s;
 }
 
-@keyframes appear{
-  from{opacity:0;transform:translateY(20px)}
+.back:hover{
+  color:var(--brown);
+  letter-spacing:3px;
+}
+
+/* ANIMATIONS */
+@keyframes pageEnter{
+  from{opacity:0;transform:translateY(25px)}
   to{opacity:1;transform:translateY(0)}
 }
 
-@media(max-width:750px){
-  body{padding:15px}
-  .page{grid-template-columns:1fr}
-  .visual{min-height:240px;padding:30px}
-  .visual-content{margin:35px 0}
-  .visual-content h1{font-size:42px}
-  .visual-footer{display:none}
-  .account{padding:45px 25px}
+@keyframes bottleFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-13px)}
+}
+
+@keyframes orbMove{
+  from{transform:translate(0,0)}
+  to{transform:translate(-50px,50px)}
+}
+
+/* MOBILE */
+@media(max-width:850px){
+  body{padding:20px}
+  .wrapper{grid-template-columns:1fr}
+  .showcase{min-height:420px;padding:30px}
+  .showcase-center{padding:30px 0}
+  .perfume{
+    width:110px;
+    height:155px;
+    margin-bottom:30px;
+  }
+  .perfume:before{
+    width:42px;
+    height:28px;
+    top:-28px;
+    left:33px;
+  }
+  .perfume:after{
+    top:62px;
+    font-size:11px;
+    padding:12px 0;
+  }
+  .perfume-label{top:105px;font-size:6px}
+  .showcase h1{font-size:45px}
+  .account{padding:45px 35px}
+}
+
+@media(max-width:450px){
+  body{padding:0}
+  .wrapper{min-height:100vh}
+  .showcase{min-height:360px;padding:25px}
+  .showcase-bottom{display:none}
+  .account{padding:40px 25px}
+  .account-top h2{font-size:36px}
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation:none!important;transition:none!important}
+  *,*:before,*:after{
+    animation:none!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<main class="page">
+<div class="background">
+  <div class="orb"></div>
+</div>
 
-  <section class="visual">
-    <a href="#" class="brand">NARANJO<span>.</span></a>
+<main class="wrapper">
 
-    <div class="visual-content">
-      <small>MAISON DE PARFUM · EST. 2026</small>
-      <h1>YOUR SCENT.<br>YOUR <em>STORY.</em></h1>
-      <p>
-        Enter the world of NARANJO. Discover the art of fragrance,
-        timeless elegance, and scents created to be remembered.
+  <!-- LEFT EDITORIAL PANEL -->
+  <section class="showcase">
+
+    <div>
+      <a href="#" class="brand">NARANJO<span>.</span></a>
+      <div class="brand-sub">MAISON DE PARFUM</div>
+    </div>
+
+    <div class="showcase-center">
+
+      <div class="perfume">
+        <div class="perfume-label">EAU DE PARFUM</div>
+      </div>
+
+      <div class="showcase-eyebrow">
+        THE ART OF BEING · EST. 2026
+      </div>
+
+      <h1>LEAVE A<br><em>LASTING</em><br>IMPRESSION.</h1>
+
+      <p class="showcase-description">
+        A fragrance is more than a scent.
+        It is an expression of individuality,
+        a feeling, and a story worth remembering.
       </p>
+
     </div>
 
-    <div class="visual-footer">
-      THE ART OF BEING · NARANJO PARFUMS
+    <div class="showcase-bottom">
+      <span>CRAFTED WITH ELEGANCE</span>
+      <span>01 — NARANJO</span>
     </div>
+
   </section>
 
+  <!-- ACCOUNT PANEL -->
   <section class="account">
 
     <div class="account-top">
-      <div class="eyebrow">WELCOME TO NARANJO</div>
-      <h2 id="formTitle">Create Account</h2>
-      <p id="formSubtitle">Begin your signature story with us.</p>
+      <div class="eyebrow">WELCOME TO OUR WORLD</div>
+      <h2 id="formTitle">Create Account.</h2>
+      <p id="formSubtitle">
+        Your signature story begins here.
+      </p>
     </div>
 
+    <!-- SIGNUP / LOGIN TABS -->
     <div class="tabs">
+
       <button class="tab active" id="signupTab" type="button">
-        SIGN UP
+        CREATE ACCOUNT
       </button>
+
       <button class="tab" id="loginTab" type="button">
-        LOGIN
+        SIGN IN
       </button>
+
     </div>
 
+    <!-- AUTH FORM -->
     <form id="authForm">
 
       <div class="field" id="nameField">
         <label for="name">Full Name</label>
-        <input type="text" id="name" placeholder="Your full name" autocomplete="name">
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+          >
+        </div>
       </div>
 
       <div class="field">
         <label for="email">Email Address</label>
-        <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
+        <div class="input-wrap">
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+          >
+        </div>
       </div>
 
       <div class="field">
         <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Enter your password" required minlength="6" autocomplete="new-password">
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            minlength="6"
+            autocomplete="new-password"
+            required
+          >
+          <button type="button" class="password-toggle" id="togglePassword">
+            SHOW
+          </button>
+        </div>
       </div>
 
-      <button class="submit" id="submitBtn" type="submit">
-        CREATE ACCOUNT →
+      <div class="form-options" id="formOptions" style="display:none">
+        <button class="forgot" type="button" id="forgotPassword">
+          Forgot password?
+        </button>
+      </div>
+
+      <button class="submit" type="submit" id="submitBtn">
+        CREATE YOUR ACCOUNT →
       </button>
 
     </form>
 
     <div class="divider">OR CONTINUE WITH</div>
 
-    <button class="google" id="googleBtn" type="button">
-      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
+    <button class="google" type="button" id="googleBtn">
+      <img
+        src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+        alt="Google"
+      >
       Continue with Google
     </button>
 
     <div class="message" id="message" role="status" aria-live="polite"></div>
 
     <div class="terms">
-      By continuing, you agree to our Terms of Service
-      and Privacy Policy.
+      By continuing, you agree to the NARANJO
+      Terms of Service and Privacy Policy.
     </div>
 
-    <a class="back" href="YOUR_NARANJO_LANDING_PAGE_URL">
-      ← BACK TO NARANJO
+    <a href="YOUR_NARANJO_LANDING_PAGE_URL" class="back">
+      ← RETURN TO NARANJO
     </a>
 
   </section>
 
 </main>
+
+<script>
+/* PASSWORD VISIBILITY */
+const togglePassword = document.getElementById("togglePassword");
+const passwordInput = document.getElementById("password");
+
+togglePassword.addEventListener("click", () => {
+  const visible = passwordInput.type === "text";
+
+  passwordInput.type = visible ? "password" : "text";
+  togglePassword.textContent = visible ? "SHOW" : "HIDE";
+});
+</script>
 
 <script type="module" src="./script.js"></script>
 
